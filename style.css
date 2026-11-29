@@ -56,3 +56,10 @@ body.testing .page{padding-top:76px}
 .card:hover{border-color:var(--accent)}.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--text-2);font-size:14px}
 .card .go{display:inline-block;margin-top:12px;font-weight:700;color:var(--accent)}
 .card.soon{opacity:.6;pointer-events:none}.card .last{margin-top:8px;font-size:13px;color:var(--success)}
+.daily-card{display:block;margin:18px 0 6px;padding:20px 22px;border-radius:16px;text-decoration:none;color:var(--text);border:2px solid var(--accent);background:linear-gradient(135deg,var(--accent-subtle),var(--bg-subtle))}
+.daily-card:hover{box-shadow:0 2px 12px rgba(36,87,214,.25)}
+.daily-card .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--on-primary);background:var(--accent);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.daily-card h2{margin:0 0 6px;font-size:clamp(20px,4vw,26px)}.daily-card p{margin:0;color:var(--text-2);font-size:15px}
+.daily-card .last{margin-top:8px;font-size:14px;font-weight:600;color:var(--success)}
+.daily-card .go{display:inline-block;margin-top:12px;font-weight:700;color:var(--accent);font-size:17px}
+a.dayrow:hover{border-color:var(--accent)!important}

@@ -11,6 +11,7 @@
   <div class="topnav"><span class="brand">The Momentum Academy</span><span class="brand">Er. Shahbaz Nadeem</span></div>
   <h1>The Momentum Academy - GATE ME PYQ Tests</h1>
   <p class="summary">GATE Mechanical ke asli PYQs se online test. Live timer, GATE jaisa calculator, question palette, GATE marking (negative marking ke saath) aur har sawaal ka Hinglish solution. Har test apne aap "Mere pichhle tests" mein save hota hai.</p>
+  <a class="daily-card" href="daily.html" id="daily-card"><span class="tag">Roz naya</span><h2>Aaj ka Daily Mixed Test</h2><p id="daily-date">Har din 6 subjects se ~20 asli GATE ME PYQs · 60 min · GATE marking</p><div class="last" id="daily-last"></div><span class="go">Aaj ka test dein →</span></a>
   <div class="cards">
     <a class="card" href="maths.html" data-ns="momentum-gate-maths-v1"><h3>Engineering Mathematics</h3><p>285 PYQs · 1993–2026 · 8 topics</p><div class="last"></div><span class="go">Test shuru karein →</span></a>
     <a class="card" href="som.html" data-ns="momentum-gate-som-v1"><h3>Strength of Materials (SOM)</h3><p>179 PYQs · 1987–2026 · figures ke saath</p><div class="last"></div><span class="go">Test shuru karein →</span></a>
@@ -32,6 +33,38 @@ document.querySelectorAll('.card[data-ns]').forEach(function (c) {
     }
   } catch (e) {}
 });
+</script>
+<script src="daily/index.js"></script>
+<script>
+(function () {
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fd(ds) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ds || ""); return m ? Number(m[3]) + " " + MON[Number(m[2]) - 1] + " " + m[1] : ds; }
+  var today;
+  try {
+    var o = {}; new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    today = o.year + "-" + o.month + "-" + o.day;
+  } catch (e) { today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); }
+  var idx = window.__DAILY_INDEX || [];
+  var t = null; idx.forEach(function (x) { if (x.date === today) t = x; });
+  var el = document.getElementById("daily-date");
+  if (t) {
+    el.textContent = "Aaj, " + fd(today) + " · " + t.n + " questions · " + t.max + " marks · Maths, SOM, TOM, Thermal, Production, Industrial";
+  } else {
+    el.textContent = "Aaj, " + fd(today) + " · naya test raat 9 baje tak aayega" + (idx.length ? " · tab tak " + fd(idx[0].date) + " wala test dein" : "");
+  }
+  var best = null, n = 0;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      var m = /^momentum-gate-daily-v1:(\d{4}-\d{2}-\d{2}):history$/.exec(k || "");
+      if (!m) continue;
+      var h = JSON.parse(localStorage.getItem(k) || "[]");
+      if (!Array.isArray(h)) continue;
+      h.forEach(function (a) { n++; if (!best || (a.at || 0) > (best.at || 0)) { best = a; best.d = m[1]; } });
+    }
+  } catch (e) {}
+  if (best) document.getElementById("daily-last").textContent = "Last daily score: " + (Math.round(best.score * 100) / 100) + " / " + best.max + " (" + fd(best.d) + ") · " + n + " daily attempts";
+})();
 </script>
 </body>
 </html>

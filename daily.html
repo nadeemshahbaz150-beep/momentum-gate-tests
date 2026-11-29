@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Mixed Test - GATE ME PYQs - The Momentum Academy</title>
+<meta name="description" content="Roz naya GATE Mechanical mixed test: Maths, SOM, TOM, Thermal, Production aur Industrial ke asli PYQs, timer, GATE calculator, GATE marking aur Hinglish solutions. Er. Shahbaz Nadeem, The Momentum Academy.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root"><p style="padding:20px">Daily test load ho raha hai...</p></div>
+<noscript>Is test ke liye JavaScript on karein.</noscript>
+<script>
+(function () {
+  function today() {
+    try {
+      var p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+      return o.year + "-" + o.month + "-" + o.day;
+    } catch (e) {
+      var d = new Date(Date.now() + 330 * 60000);
+      return d.toISOString().slice(0, 10);
+    }
+  }
+  function load(src, ok, bad) {
+    var s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = bad || ok;
+    document.body.appendChild(s);
+  }
+  function app() { load("js/daily.js?v=331f0d42"); }
+  window.__DAILY_TODAY = today();
+  load("daily/index.js?t=" + Date.now(), function () {
+    var idx = (window.__DAILY_INDEX || []).map(function (x) { return x.date; }).sort().reverse();
+    var want = null;
+    try { want = new URLSearchParams(location.search).get("d"); } catch (e) {}
+    var pick = null;
+    if (want) pick = idx.indexOf(want) >= 0 ? want : null;
+    else if (idx.indexOf(window.__DAILY_TODAY) >= 0) pick = window.__DAILY_TODAY;
+    else pick = idx.filter(function (d) { return d <= window.__DAILY_TODAY; })[0] || idx[0] || null;
+    if (pick) load("daily/" + pick + ".js", app); else app();
+  });
+})();
+</script>
+</body>
+</html>
