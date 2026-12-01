@@ -1,5 +1,18 @@
 [
  {
+  "date": "2026-12-01",
+  "n": 20,
+  "max": 30,
+  "subj": {
+   "Maths": 3,
+   "SOM": 4,
+   "TOM": 4,
+   "Thermal": 3,
+   "Production": 3,
+   "Industrial": 3
+  }
+ },
+ {
   "date": "2026-11-30",
   "n": 20,
   "max": 30,
